@@ -1,0 +1,148 @@
+:root {
+  --accent: #1857cf;
+  --divider: 1px solid #dfe3eb;
+  --appear: enter;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #101521;
+  font: clamp(16px, 1.3vw, 20px)/1.45 "Segoe UI", Arial, sans-serif;
+}
+
+main {
+  counter-reset: part;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+a, button, input, summary {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  transition: background .25s, transform .25s;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+section {
+  counter-increment: part;
+  padding: clamp(54px, 6vw, 104px) max(6%, (100% - 1180px)/2);
+  background: #f3f5f8;
+  color: #323b4d;
+
+  &:nth-of-type(even) {
+    background: white;
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: .45em;
+    font-size: clamp(28px, 3.2vw, 52px);
+    letter-spacing: -.045em;
+    line-height: 1.15;
+    color: #111724;
+    font-weight: 600;
+  }
+
+  h2:before {
+    content: "0" counter(part);
+    font-size: .4em;
+    letter-spacing: 0;
+    color: #1955c9;
+    border: 1px solid #bdd0f5;
+    padding: .42em .55em;
+    border-radius: 50%;
+  }
+
+  > h2 {
+    margin-bottom: clamp(24px, 3vw, 48px);
+  }
+}
+
+summary {
+  color: var(--accent);
+  margin-bottom: .6em;
+}
+
+details {
+  margin-top: 1.25em;
+}
+
+@keyframes enter {
+  from {
+    opacity: .35;
+    transform: translateY(5px);
+  }
+}
+
+section {
+  font-variant-numeric: tabular-nums;
+
+  h3 {
+    margin-bottom: 1.15em;
+  }
+
+  summary {
+    width: fit-content;
+    padding: .35em 0;
+    cursor: pointer;
+  }
+
+  small {
+    display: block;
+    margin-top: 1em;
+    font-size: .9em;
+    color: #555969;
+  }
+}
+
+details[open] > *:not(summary) {
+  animation: var(--appear) .35s ease;
+}
+
+@media (max-width: 900px) {
+  section {
+    padding-inline: 4%;
+  }
+}
+
+@media (max-width: 760px) {
+  section {
+    padding: 45px 5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.vite/
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+Thumbs.db
+NovaSkill.html

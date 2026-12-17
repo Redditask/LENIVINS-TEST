@@ -1,0 +1,23 @@
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: #e9edf4;
+  border-radius: 15px;
+
+  button {
+    padding: .45em .95em;
+    border-radius: 11px;
+    min-height: 42px;
+  }
+
+  button:hover {
+    background: #d9e2f0;
+  }
+
+  button[aria-pressed=true] {
+    background: #1857cf;
+    color: white;
+  }
+}

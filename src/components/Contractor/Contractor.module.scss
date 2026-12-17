@@ -1,0 +1,82 @@
+.bars {
+  p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 .4em;
+    gap: 1em;
+  }
+
+  > div + div {
+    margin-top: 1.15em;
+  }
+
+  div div {
+    background: #e8e8ee;
+    border-radius: 1rem;
+  }
+
+  i {
+    display: block;
+    border-radius: inherit;
+    background: #346ce3;
+    height: .48em;
+    transition: width .55s cubic-bezier(.2, .8, .2, 1);
+  }
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1em;
+  margin: 0;
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: end;
+  }
+
+  dd {
+    font-size: 2em;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -.04em;
+    margin: 0;
+  }
+
+  dt {
+    color: #565968;
+    font-size: .94em;
+    margin-top: .25em;
+  }
+}
+
+details .metrics {
+  font-size: .92em;
+
+  dd {
+    font-size: 1.45em;
+  }
+}
+
+.peaks .metrics {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 38em;
+}
+
+.bars > div:first-child {
+  strong {
+    color: #a44320;
+  }
+
+  i {
+    background: #ca673d;
+  }
+}
+
+@media (max-width: 760px) {
+  .peaks .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

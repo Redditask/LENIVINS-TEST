@@ -1,0 +1,153 @@
+.controls, .step {
+  display: flex;
+  align-items: center;
+}
+
+.controls {
+  justify-content: space-between;
+}
+
+.controls + .controls {
+  margin-top: 1.2em;
+}
+
+.step {
+  gap: .6em;
+
+  button {
+    display: flex;
+    padding: .5em;
+    align-items: center;
+    background: #edf2fc;
+  }
+}
+
+input {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 1em 0;
+  height: 30px;
+}
+
+.line, .total {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.line + .line {
+  border-top: var(--divider);
+  margin-top: .7em;
+  padding-top: .7em;
+}
+
+.line strong {
+  white-space: nowrap;
+  color: #1c1e26;
+}
+
+.line span {
+  font-weight: 600;
+  font-size: .88em;
+  padding: .35em .7em;
+  border-radius: 2em;
+}
+
+.danger {
+  background: #ffebe6;
+  color: #9e341b;
+}
+
+.good {
+  background: #def4eb;
+  color: #126447;
+}
+
+.extra {
+  background: #e5efff;
+  color: var(--accent);
+}
+
+.total {
+  justify-content: start;
+  margin: .35em 0 1.15em;
+  color: #535767;
+
+  b {
+    font-size: 3em;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+
+.controls {
+  gap: .6em;
+  flex-wrap: wrap;
+}
+
+.controls [role=group] {
+  background: #e9edf4;
+  border-radius: .65em;
+  padding: 3px;
+
+  button {
+    padding-inline: .65em;
+  }
+}
+
+.math {
+  padding: clamp(18px, 2.85vw, 44px);
+  border: 1px solid #e1e6ee;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 10px 38px #0e254607;
+}
+
+.step button {
+  border-radius: 50%;
+  color: #184eb9;
+
+  &:disabled {
+    opacity: .4;
+    cursor: default;
+  }
+}
+
+.total b {
+  color: #121e36;
+}
+
+.result b {
+  animation: var(--appear) .35s ease;
+}
+
+@media (max-width: 1000px) {
+  .controls [role=group] button {
+    padding-inline: .48em;
+  }
+}
+
+@media (max-width: 900px) {
+  .step {
+    gap: .4em;
+  }
+
+  .step button {
+    padding: 7px;
+  }
+}
+
+@media (max-width: 760px) {
+  .math .line {
+    display: grid;
+    gap: .2em;
+  }
+}
+
+@media (max-width: 540px) {
+  .controls [role=group] {
+    font-size: 15px;
+  }
+}
